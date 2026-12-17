@@ -1,19 +1,17 @@
 /* ==========================================================================
-   CSS BIO LINKS - NATHALIA MELO
-   Paleta: Branco (#FFFFFF), #535548, Preto (#141414)
+   CSS BIO LINKS - NATHALIA MELO (PSICÓLOGA CLÍNICA)
+   Fundo: Verde Oliva Profundo (#434839) | Cartões Translúcidos & Off-White
    ========================================================================== */
 
 :root {
-  --color-primary: #535548;
-  --color-primary-dark: #3e4036;
-  --color-primary-light: #6a6d5c;
-  --color-primary-tint: rgba(83, 85, 72, 0.08);
+  --color-green-bg: #434839;
+  --color-green-light: #525847;
+  --color-green-dark: #34382c;
 
   --color-black: #141414;
   --color-dark: #222220;
-  --color-gray: #71716c;
-  --color-gray-light: #e5e5df;
-  --color-offwhite: #f7f7f5;
+  --color-gray: #63655e;
+  --color-offwhite: #fafaf8;
   --color-white: #ffffff;
 
   --color-whatsapp: #25d366;
@@ -23,11 +21,8 @@
   --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 
   --transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  --shadow-sm: 0 4px 12px rgba(20, 20, 20, 0.04);
-  --shadow-md: 0 8px 24px rgba(83, 85, 72, 0.12);
-  --shadow-hover: 0 12px 28px rgba(83, 85, 72, 0.18);
-  --radius-sm: 10px;
   --radius-md: 16px;
+  --radius-lg: 24px;
   --radius-full: 9999px;
 }
 
@@ -37,123 +32,126 @@
   box-sizing: border-box;
 }
 
+html {
+  overflow-x: clip;
+}
+
 body {
   font-family: var(--font-body);
-  background: linear-gradient(180deg, #f3f3ef 0%, #eaeae4 100%);
-  color: var(--color-dark);
+  background-color: var(--color-green-bg);
+  background-image:
+    radial-gradient(ellipse 90% 55% at 50% 0%, rgba(122, 130, 106, 0.28) 0%, rgba(67, 72, 57, 0) 65%),
+    linear-gradient(180deg, #474d3d 0%, #434839 48%, #363a2e 100%);
+  background-attachment: fixed;
+  color: var(--color-white);
   min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 2.5rem 1.25rem;
+  padding: 2.75rem 1.15rem 2.25rem;
   line-height: 1.5;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 .bio-container {
   width: 100%;
-  max-width: 580px;
+  max-width: 480px;
   margin: 0 auto;
 }
 
-.bio-card {
-  background: var(--color-white);
-  border: 1px solid var(--color-gray-light);
-  border-radius: 28px;
-  padding: 3rem 2rem;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
-  position: relative;
-  overflow: hidden;
-}
-
-/* Faixa superior decorativa */
-.bio-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 8px;
-  background: linear-gradient(90deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+.bio-shell {
+  width: 100%;
 }
 
 /* ==========================================================================
-   PERFIL
+   ANIMAÇÕES DE ENTRADA RÁPIDAS E SUAVES
+   ========================================================================== */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   CABEÇALHO DO PERFIL
    ========================================================================== */
 .profile-header {
   text-align: center;
-  margin-bottom: 2.2rem;
+  margin-bottom: 2rem;
+  animation: fadeUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* Espaço para a foto */
-.profile-avatar-placeholder {
-  width: 104px;
-  height: 104px;
+.avatar-ring {
+  width: 112px;
+  height: 112px;
+  margin: 0 auto 1.15rem;
+  padding: 4px;
   border-radius: 50%;
-  margin: 0 auto 1.2rem;
-  background: linear-gradient(135deg, #dedfd8 0%, #cbccc4 100%);
-  border: 4px solid var(--color-white);
-  box-shadow: var(--shadow-md);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  color: var(--color-primary);
-  position: relative;
-}
-
-.profile-avatar-placeholder i {
-  font-size: 2.2rem;
-  margin-bottom: 0.15rem;
-}
-
-.avatar-tag {
-  font-size: 0.65rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  background: rgba(255, 255, 255, 0.85);
-  padding: 0.1rem 0.45rem;
-  border-radius: var(--radius-full);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.1));
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
 }
 
 .profile-avatar {
-  width: 104px;
-  height: 104px;
+  width: 100%;
+  height: 100%;
   border-radius: 50%;
   object-fit: cover;
-  margin: 0 auto 1.2rem;
-  border: 4px solid var(--color-white);
-  box-shadow: var(--shadow-md);
+  object-position: center top;
   display: block;
+  border: 2px solid var(--color-green-bg);
 }
 
 .profile-name {
   font-family: var(--font-heading);
-  font-size: 1.85rem;
-  color: var(--color-black);
-  margin-bottom: 0.25rem;
+  font-size: 1.95rem;
+  font-weight: 600;
+  color: var(--color-white);
+  margin-bottom: 0.55rem;
   letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+
+.profile-meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.9rem;
 }
 
 .profile-badge {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: var(--color-primary);
-  background: var(--color-primary-tint);
-  padding: 0.25rem 0.75rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--color-white);
+  background: rgba(255, 255, 255, 0.13);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 0.28rem 0.78rem;
   border-radius: var(--radius-full);
-  margin-bottom: 0.8rem;
   letter-spacing: 0.03em;
 }
 
+.profile-badge-subtle {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.88);
+}
+
 .profile-bio {
-  color: var(--color-gray);
-  font-size: 0.95rem;
-  max-width: 420px;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.92rem;
+  line-height: 1.6;
+  max-width: 390px;
   margin: 0 auto;
 }
 
@@ -163,105 +161,153 @@ body {
 .links-list {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
-  margin-bottom: 2.5rem;
+  gap: 0.8rem;
+  margin-bottom: 2.25rem;
 }
 
 .bio-link {
   display: flex;
   align-items: center;
-  gap: 1rem;
-  background: var(--color-white);
-  border: 1.5px solid var(--color-gray-light);
+  gap: 0.95rem;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: var(--radius-md);
-  padding: 1.05rem 1.25rem;
+  padding: 0.95rem 1.15rem;
   text-decoration: none;
-  color: var(--color-dark);
+  color: var(--color-white);
   transition: var(--transition);
-  box-shadow: var(--shadow-sm);
-  position: relative;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  animation: fadeUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0.1s) both;
 }
 
 .bio-link:hover {
-  border-color: var(--color-primary);
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.32);
   transform: translateY(-2px);
-  box-shadow: var(--shadow-hover);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+}
+
+.bio-link:active {
+  transform: translateY(0);
 }
 
 .link-icon-box {
-  width: 44px;
-  height: 44px;
+  width: 42px;
+  height: 42px;
   border-radius: 12px;
-  background: var(--color-primary-tint);
-  color: var(--color-primary);
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--color-white);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.25rem;
+  font-size: 1.15rem;
   flex-shrink: 0;
   transition: var(--transition);
 }
 
 .bio-link:hover .link-icon-box {
-  background-color: var(--color-primary);
-  color: var(--color-white);
+  background: var(--color-white);
+  color: var(--color-green-bg);
 }
 
 .link-info {
   flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
 }
 
 .link-title {
   font-weight: 600;
-  font-size: 1rem;
-  color: var(--color-black);
+  font-size: 0.96rem;
+  color: var(--color-white);
   line-height: 1.3;
 }
 
 .link-subtitle {
-  font-size: 0.82rem;
-  color: var(--color-gray);
-  line-height: 1.3;
-  margin-top: 0.15rem;
+  font-size: 0.79rem;
+  color: rgba(255, 255, 255, 0.72);
+  line-height: 1.35;
+  margin-top: 0.12rem;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .link-arrow {
-  font-size: 0.85rem;
-  color: var(--color-gray);
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.6);
+  flex-shrink: 0;
   transition: var(--transition);
 }
 
 .bio-link:hover .link-arrow {
-  color: var(--color-primary);
+  color: var(--color-white);
   transform: translateX(3px);
 }
 
-/* Link Destacado (WhatsApp) */
+/* ==========================================================================
+   LINK DE DESTAQUE (WHATSAPP — CARTÃO CLARO DE ALTO CONTRASTE)
+   ========================================================================== */
 .bio-link-featured {
-  background-color: #f7f9f6;
-  border-color: #25d366;
-  box-shadow: 0 4px 18px rgba(37, 211, 102, 0.16);
+  background: var(--color-offwhite);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  color: var(--color-black);
+  padding: 1.05rem 1.15rem;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.18);
 }
 
 .bio-link-featured .link-icon-box {
-  background-color: var(--color-whatsapp);
+  background: var(--color-whatsapp);
   color: var(--color-white);
+  font-size: 1.3rem;
+  box-shadow: 0 4px 10px rgba(20, 20, 20, 0.12);
+}
+
+.bio-link-featured .link-title {
+  color: var(--color-black);
+  font-weight: 700;
+}
+
+.bio-link-featured .link-subtitle {
+  color: var(--color-gray);
+}
+
+.link-arrow-circle {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(67, 72, 57, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: var(--transition);
+}
+
+.bio-link-featured .link-arrow {
+  color: var(--color-green-bg);
 }
 
 .bio-link-featured:hover {
-  border-color: var(--color-whatsapp-dark);
-  background-color: #ffffff;
-  box-shadow: 0 8px 24px rgba(37, 211, 102, 0.28);
+  background: var(--color-white);
+  border-color: var(--color-white);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.24);
 }
 
 .bio-link-featured:hover .link-icon-box {
-  background-color: var(--color-whatsapp-dark);
+  background: var(--color-whatsapp-dark);
+  color: var(--color-white);
+}
+
+.bio-link-featured:hover .link-arrow-circle {
+  background: var(--color-green-bg);
 }
 
 .bio-link-featured:hover .link-arrow {
-  color: var(--color-whatsapp-dark);
+  color: var(--color-white);
+  transform: translateX(2px);
 }
 
 /* ==========================================================================
@@ -269,59 +315,111 @@ body {
    ========================================================================== */
 .bio-footer {
   text-align: center;
-  border-top: 1px solid var(--color-gray-light);
-  padding-top: 1.8rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  padding-top: 1.6rem;
+  animation: fadeUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.36s both;
 }
 
 .social-icons {
   display: flex;
   justify-content: center;
-  gap: 1.1rem;
-  margin-bottom: 1rem;
+  gap: 0.85rem;
+  margin-bottom: 1.25rem;
 }
 
 .social-icons a {
-  width: 40px;
-  height: 40px;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
-  background: var(--color-offwhite);
-  color: var(--color-primary);
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--color-white);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.15rem;
-  border: 1px solid var(--color-gray-light);
+  font-size: 1.1rem;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  text-decoration: none;
   transition: var(--transition);
 }
 
 .social-icons a:hover {
-  background-color: var(--color-black);
-  color: var(--color-white);
-  border-color: var(--color-black);
+  background: var(--color-white);
+  color: var(--color-green-bg);
+  border-color: var(--color-white);
   transform: translateY(-2px);
 }
 
+.footer-emblem {
+  width: 52px;
+  max-width: 52px;
+  height: 32px;
+  object-fit: cover;
+  object-position: center;
+  margin: 0 auto 0.65rem;
+  display: block;
+  filter: brightness(0) invert(1);
+  opacity: 0.6;
+}
+
 .bio-copyright {
-  font-size: 0.8rem;
-  color: var(--color-gray);
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.6);
+  letter-spacing: 0.01em;
+}
+
+/* ==========================================================================
+   ACESSIBILIDADE & MOBILE
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .profile-header,
+  .bio-link,
+  .bio-footer {
+    animation: none !important;
+  }
 }
 
 @media (max-width: 480px) {
   body {
-    padding: 1rem 0.75rem;
+    padding: 2rem 1rem 1.75rem;
+    align-items: flex-start;
   }
 
-  .bio-card {
-    padding: 2.2rem 1.25rem;
-    border-radius: 20px;
+  .avatar-ring {
+    width: 98px;
+    height: 98px;
+    margin-bottom: 1rem;
+  }
+
+  .profile-header {
+    margin-bottom: 1.65rem;
   }
 
   .profile-name {
-    font-size: 1.6rem;
+    font-size: 1.72rem;
+  }
+
+  .profile-bio {
+    font-size: 0.87rem;
+  }
+
+  .links-list {
+    gap: 0.72rem;
+    margin-bottom: 1.85rem;
   }
 
   .bio-link {
-    padding: 0.9rem 1rem;
+    padding: 0.88rem 1rem;
+    gap: 0.85rem;
+  }
+
+  .bio-link-featured {
+    padding: 0.95rem 1rem;
+  }
+
+  .link-icon-box {
+    width: 40px;
+    height: 40px;
+    font-size: 1.08rem;
   }
 
   .link-title {
@@ -329,6 +427,6 @@ body {
   }
 
   .link-subtitle {
-    font-size: 0.78rem;
+    font-size: 0.76rem;
   }
 }
