@@ -220,8 +220,8 @@
   <!-- Top Bar de Informações e CRP -->
   <div class="top-bar">
     <div class="container top-bar-content">
-      <span><i class="fa-solid fa-id-badge"></i> CRP 09/22642 GO</span>
-      <span><i class="fa-solid fa-video"></i> Atendimento 100% Online (Brasil e Exterior)</span>
+      <span><i class="fa-solid fa-id-badge" aria-hidden="true"></i> CRP 09/22642 GO</span>
+      <span class="top-bar-online"><i class="fa-solid fa-video" aria-hidden="true"></i> Atendimento 100% Online (Brasil e Exterior)</span>
       <a href="https://wa.me/5561999687760" target="_blank" rel="noopener noreferrer" class="top-phone">
         <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> (61) 99968-7760
       </a>
@@ -250,7 +250,6 @@
           <li><a href="#especialidades" class="nav-link">Áreas de Atuação</a></li>
           <li><a href="#como-funciona" class="nav-link">Como Funciona</a></li>
           <li><a href="#faq" class="nav-link">Dúvidas Frequentes</a></li>
-          <li><a href="links.html" class="nav-link nav-link-highlight"><i class="fa-solid fa-link"></i> Bio Links</a></li>
         </ul>
       </nav>
 
@@ -325,7 +324,7 @@
   <!-- Seção Sobre Mim -->
   <section class="section about-section" id="sobre">
     <div class="container about-grid">
-      <div class="about-image-column">
+      <div class="about-image-column" data-reveal="left">
         <div class="about-card-banner">
           <!-- ESPAÇO SECUNDÁRIO PARA FOTO PROFISSIONAL OU DO AMBIENTE -->
           <!-- Para usar uma foto real, basta descomentar a tag <img> abaixo e remover ou ocultar o .about-mock-photo: -->
@@ -340,7 +339,7 @@
         </div>
       </div>
 
-      <div class="about-text-column">
+      <div class="about-text-column" data-reveal="right">
         <span class="section-tag">Conheça minha trajetória</span>
         <h2 class="section-title">Cuidado, escuta qualificada e ética em cada encontro</h2>
         <p class="paragraph">
@@ -351,13 +350,13 @@
         </p>
 
         <div class="pillars-grid">
-          <div class="pillar-card">
-            <div class="pillar-icon"><i class="fa-solid fa-shield-halved"></i></div>
+          <div class="pillar-card" data-reveal="up" style="--reveal-delay: 50ms;">
+            <div class="pillar-icon"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></div>
             <h4>Ambiente Seguro</h4>
             <p>Espaço confidencial para você se expressar com total liberdade.</p>
           </div>
-          <div class="pillar-card">
-            <div class="pillar-icon"><i class="fa-solid fa-seedling"></i></div>
+          <div class="pillar-card" data-reveal="up" style="--reveal-delay: 100ms;">
+            <div class="pillar-icon"><i class="fa-solid fa-seedling" aria-hidden="true"></i></div>
             <h4>Autonomia</h4>
             <p>Ferramentas para seu autoconhecimento e tomada de decisões.</p>
           </div>
@@ -369,7 +368,7 @@
   <!-- Seção de Apresentação em Vídeo com Frame de Celular -->
   <section class="section video-section" id="video">
     <div class="container video-grid">
-      <div class="video-text-content">
+      <div class="video-text-content" data-reveal="left">
         <span class="section-tag">Apresentação em Vídeo</span>
         <h2 class="section-title">Um recado acolhedor antes de começarmos</h2>
         <p class="paragraph">
@@ -400,7 +399,7 @@
         </div>
       </div>
 
-      <div class="video-phone-column">
+      <div class="video-phone-column" data-reveal="scale" style="--reveal-delay: 60ms;">
         <!-- FRAME DE CELULAR (SMARTPHONE MOCKUP) -->
         <div class="smartphone-frame">
           <!-- Detalhe superior do celular (Notch / Ilha dinâmica) -->
@@ -437,32 +436,32 @@
   <!-- Áreas de Atuação / Demandas -->
   <section class="section specialities-section" id="especialidades">
     <div class="container">
-      <div class="section-header text-center">
+      <div class="section-header text-center" data-reveal="up">
         <span class="section-tag">Como posso ajudar</span>
         <h2 class="section-title">Principais demandas atendidas</h2>
         <p class="section-subtitle">A psicoterapia é um caminho para cuidar das dores emocionais e ampliar sua qualidade de vida.</p>
       </div>
 
       <div class="cards-grid">
-        <article class="service-card">
+        <article class="service-card" data-reveal="up" style="--reveal-delay: 0ms;">
           <div class="service-icon"><i class="fa-solid fa-brain" aria-hidden="true"></i></div>
           <h3>Ansiedade e Estresse</h3>
           <p>Identificação dos gatilhos emocionais, técnicas de regulação da TCC e alívio da sobrecarga mental diária.</p>
         </article>
 
-        <article class="service-card">
+        <article class="service-card" data-reveal="up" style="--reveal-delay: 45ms;">
           <div class="service-icon"><i class="fa-solid fa-sun" aria-hidden="true"></i></div>
           <h3>Autoestima e Insegurança</h3>
           <p>Fortalecimento do amor-próprio, autocompaixão e quebra de padrões autocríticos paralisantes.</p>
         </article>
 
-        <article class="service-card">
+        <article class="service-card" data-reveal="up" style="--reveal-delay: 90ms;">
           <div class="service-icon"><i class="fa-solid fa-heart" aria-hidden="true"></i></div>
           <h3>Relações e Conflitos</h3>
           <p>Comunicação assertiva, limites saudáveis e compreensão de dinâmicas interpessoais complexas.</p>
         </article>
 
-        <article class="service-card">
+        <article class="service-card" data-reveal="up" style="--reveal-delay: 135ms;">
           <div class="service-icon"><i class="fa-solid fa-compass" aria-hidden="true"></i></div>
           <h3>Transições de Vida</h3>
           <p>Suporte psicológico para mudanças de carreira, luto, términos ou novos ciclos existenciais.</p>
@@ -475,26 +474,26 @@
   <section class="section booking-section" id="como-funciona">
     <div class="container">
       <div class="booking-wrapper">
-        <div class="booking-header text-center">
+        <div class="booking-header text-center" data-reveal="up">
           <span class="section-tag section-tag-light">Passo a Passo</span>
           <h2 class="section-title text-white">Como marcar e iniciar suas sessões</h2>
           <p class="section-subtitle text-light">O processo é simples, rápido e transparente. Veja as etapas:</p>
         </div>
 
         <div class="steps-grid">
-          <div class="step-card">
+          <div class="step-card" data-reveal="up" style="--reveal-delay: 0ms;">
             <div class="step-number">01</div>
             <h3>Primeiro Contato</h3>
             <p>Envie uma mensagem via WhatsApp. Vamos conversar brevemente sobre sua disponibilidade e preferências de horário.</p>
           </div>
 
-          <div class="step-card">
+          <div class="step-card" data-reveal="up" style="--reveal-delay: 55ms;">
             <div class="step-number">02</div>
             <h3>Alinhamento e Horários</h3>
             <p>Alinhamos os melhores dias e horários para suas sessões online, via plataforma de videoconferência segura.</p>
           </div>
 
-          <div class="step-card">
+          <div class="step-card" data-reveal="up" style="--reveal-delay: 110ms;">
             <div class="step-number">03</div>
             <h3>Primeira Sessão</h3>
             <p>Realizamos nosso primeiro encontro com duração de 50 minutos para compreender sua demanda e definir nosso caminho.</p>
@@ -502,7 +501,7 @@
         </div>
 
         <!-- Banner de Ação Direta -->
-        <div class="booking-cta-box">
+        <div class="booking-cta-box" data-reveal="scale" style="--reveal-delay: 60ms;">
           <div class="booking-cta-text">
             <h3>Pronta(o) para dar o primeiro passo?</h3>
             <p>Consulte os horários disponíveis desta semana sem compromisso.</p>
@@ -518,7 +517,7 @@
   <!-- Perguntas Recentes / Frequentes (FAQ) -->
   <section class="section faq-section" id="faq">
     <div class="container">
-      <div class="section-header text-center">
+      <div class="section-header text-center" data-reveal="up">
         <span class="section-tag">Tire suas dúvidas</span>
         <h2 class="section-title">Perguntas Frequentes</h2>
         <p class="section-subtitle">Respostas para as dúvidas mais comuns de quem está iniciando o processo terapêutico.</p>
@@ -526,7 +525,7 @@
 
       <div class="faq-container">
         <!-- Item 1 -->
-        <div class="faq-item">
+        <div class="faq-item" data-reveal="up" style="--reveal-delay: 0ms;">
           <button type="button" class="faq-question" aria-expanded="false">
             <span>Como funciona a primeira sessão?</span>
             <i class="fa-solid fa-chevron-down faq-arrow" aria-hidden="true"></i>
@@ -537,7 +536,7 @@
         </div>
 
         <!-- Item 2 -->
-        <div class="faq-item">
+        <div class="faq-item" data-reveal="up" style="--reveal-delay: 35ms;">
           <button type="button" class="faq-question" aria-expanded="false">
             <span>Você atende por plano de saúde / convênio?</span>
             <i class="fa-solid fa-chevron-down faq-arrow" aria-hidden="true"></i>
@@ -548,7 +547,7 @@
         </div>
 
         <!-- Item 3 -->
-        <div class="faq-item">
+        <div class="faq-item" data-reveal="up" style="--reveal-delay: 70ms;">
           <button type="button" class="faq-question" aria-expanded="false">
             <span>Como funciona a terapia online? É eficaz?</span>
             <i class="fa-solid fa-chevron-down faq-arrow" aria-hidden="true"></i>
@@ -559,7 +558,7 @@
         </div>
 
         <!-- Item 4 -->
-        <div class="faq-item">
+        <div class="faq-item" data-reveal="up" style="--reveal-delay: 105ms;">
           <button type="button" class="faq-question" aria-expanded="false">
             <span>Qual a duração e frequência das sessões?</span>
             <i class="fa-solid fa-chevron-down faq-arrow" aria-hidden="true"></i>
@@ -570,7 +569,7 @@
         </div>
 
         <!-- Item 5 -->
-        <div class="faq-item">
+        <div class="faq-item" data-reveal="up" style="--reveal-delay: 140ms;">
           <button type="button" class="faq-question" aria-expanded="false">
             <span>Como é feito o pagamento?</span>
             <i class="fa-solid fa-chevron-down faq-arrow" aria-hidden="true"></i>
@@ -586,7 +585,7 @@
   <!-- Seção de Contato -->
   <section class="section contact-section" id="contato">
     <div class="container">
-      <div class="contact-card">
+      <div class="contact-card" data-reveal="scale">
         <div class="contact-info">
           <span class="section-tag section-tag-light">Entre em contato</span>
           <h2 class="text-white">Vamos conversar?</h2>
@@ -634,7 +633,7 @@
 
   <!-- Rodapé -->
   <footer class="footer">
-    <div class="container footer-content">
+    <div class="container footer-content" data-reveal="up">
       <div class="footer-brand">
         <h3>Nathalia Melo</h3>
         <p>Psicologia Clínica &middot; Terapia Cognitivo-Comportamental (TCC) &middot; CRP 09/22642 GO</p>

@@ -68,13 +68,61 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 4. Efeito de Sombra e Redução no Header ao Rolar
+  // 4. Menu superior flutuante + botão do WhatsApp sincronizados ao rolar
   const header = document.getElementById('header');
-  window.addEventListener('scroll', () => {
-    if (window.scrollY > 30) {
-      header.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.08)';
-    } else {
-      header.style.boxShadow = 'none';
-    }
-  });
+  const whatsappFloat = document.querySelector('.whatsapp-float');
+  if (header) {
+    const updateHeaderState = () => {
+      const isScrolled = window.scrollY > 40;
+      header.classList.toggle('scrolled', isScrolled);
+      if (whatsappFloat) {
+        whatsappFloat.classList.toggle('visible', isScrolled);
+      }
+    };
+
+    updateHeaderState();
+    window.addEventListener('scroll', updateHeaderState, { passive: true });
+  }
+
+  // 5. Animações de Scroll Reveal (rápidas e fluidas com IntersectionObserver)
+  const revealElements = document.querySelectorAll('[data-reveal]');
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const showElement = el => {
+    el.classList.add('is-visible');
+    const delayMs = parseInt(el.style.getPropertyValue('--reveal-delay'), 10) || 0;
+    window.setTimeout(() => {
+      el.classList.add('reveal-done');
+    }, 450 + delayMs);
+  };
+
+  if (revealElements.length > 0 && !prefersReducedMotion && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('reveal-ready');
+
+    const revealObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            showElement(entry.target);
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.01,
+        rootMargin: '0px 0px 80px 0px'
+      }
+    );
+
+    revealElements.forEach(el => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight + 60) {
+        requestAnimationFrame(() => showElement(el));
+      } else {
+        revealObserver.observe(el);
+      }
+    });
+  } else {
+    revealElements.forEach(el => el.classList.add('is-visible', 'reveal-done'));
+  }
 });
