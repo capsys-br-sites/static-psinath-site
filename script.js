@@ -15,10 +15,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (mobileToggle && navMenu) {
     mobileToggle.addEventListener('click', () => {
-      navMenu.classList.toggle('open');
+      const isOpen = navMenu.classList.toggle('open');
+      mobileToggle.setAttribute('aria-expanded', String(isOpen));
       const icon = mobileToggle.querySelector('i');
       if (icon) {
-        if (navMenu.classList.contains('open')) {
+        if (isOpen) {
           icon.classList.remove('fa-bars');
           icon.classList.add('fa-xmark');
         } else {
@@ -32,6 +33,7 @@ document.addEventListener('DOMContentLoaded', () => {
     navMenu.querySelectorAll('.nav-link').forEach(link => {
       link.addEventListener('click', () => {
         navMenu.classList.remove('open');
+        mobileToggle.setAttribute('aria-expanded', 'false');
         const icon = mobileToggle.querySelector('i');
         if (icon) {
           icon.classList.remove('fa-xmark');
@@ -52,11 +54,16 @@ document.addEventListener('DOMContentLoaded', () => {
       // Fecha todos os outros itens para um comportamento sanfona limpo
       faqItems.forEach(otherItem => {
         otherItem.classList.remove('active');
+        const otherBtn = otherItem.querySelector('.faq-question');
+        if (otherBtn) {
+          otherBtn.setAttribute('aria-expanded', 'false');
+        }
       });
 
       // Alterna o item clicado
       if (!isActive) {
         item.classList.add('active');
+        questionBtn.setAttribute('aria-expanded', 'true');
       }
     });
   });

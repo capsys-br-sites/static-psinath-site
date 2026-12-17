@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nathaliamelopsi.com.br/sitemap.xml
