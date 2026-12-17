@@ -284,6 +284,15 @@ h1, h2, h3, h4 {
   color: var(--color-primary);
 }
 
+.logo-mark {
+  width: 72px;
+  height: 46px;
+  object-fit: cover;
+  object-position: center;
+  mix-blend-mode: multiply;
+  flex-shrink: 0;
+}
+
 .logo-text {
   display: flex;
   flex-direction: column;
@@ -1523,6 +1532,11 @@ html.reveal-ready [data-reveal].is-visible:not(.reveal-done) {
 
   .logo-icon {
     font-size: 1.4rem;
+  }
+
+  .logo-mark {
+    width: 54px;
+    height: 34px;
   }
 
   .logo-name {
